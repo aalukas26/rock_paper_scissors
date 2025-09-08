@@ -23,7 +23,7 @@ function getHumanChoice() {
     return choice;
 }
 
-console.log(getHumanChoice());
+//console.log(getHumanChoice());
 
 //set up default scores
 let humanScore = 0;
@@ -71,9 +71,29 @@ function playRound(humanChoice, computerChoice) {
 
 }
 
-//get choices
-let human = getHumanChoice();
-let computer = getComputerChoice();
 
-//play game
-playRound(human, computer);
+//function to play the whole game
+function playGame() {
+
+    humanScore = 0;
+    computerScore = 0;
+
+    //play game 5 times
+    for(let i = 0; i < 5; i++) {
+        //get choices
+        let human = getHumanChoice();
+        let computer = getComputerChoice();
+        playRound(human, computer);
+    }
+
+}
+
+playGame();
+
+if(humanScore > computerScore) {
+    console.log("Congrats! You win!");
+} else if(humanScore < computerScore) {
+    console.log("Sorry! You lose!");
+} else {
+    console.log("After 5 rounds, it is still a tie!");
+}
